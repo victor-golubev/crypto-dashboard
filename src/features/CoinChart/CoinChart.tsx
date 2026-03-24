@@ -54,12 +54,13 @@ export const CoinChart = ({ id }: { id: string }) => {
 						contentStyle={{
 							borderRadius: '12px',
 							border: 'none',
-							boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)'
+							boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)',
+							backgroundColor: 'white'
 						}}
-						formatter={(value: number) => [
-							`$${value.toLocaleString()}`,
-							'Цена'
-						]}
+						formatter={(value: any) => {
+							if (typeof value !== 'number') return [value, 'Цена']
+							return [`$${value.toLocaleString()}`, 'Цена']
+						}}
 					/>
 					<Line
 						type="monotone"
