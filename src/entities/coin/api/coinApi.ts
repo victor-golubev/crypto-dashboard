@@ -8,7 +8,15 @@ interface Coin {
 	image: string
 }
 
-interface CoinDetail extends Coin {
+interface CoinDetail {
+	id: string
+	symbol: string
+	name: string
+	current_price: number
+	image: {
+		small: string
+		large: string
+	}
 	description: { en: string }
 	market_data: MarketData
 }
