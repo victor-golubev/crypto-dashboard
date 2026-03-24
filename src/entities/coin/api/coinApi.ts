@@ -5,17 +5,12 @@ interface Coin {
 	symbol: string
 	name: string
 	current_price: number
-	image: CoinImage
+	image: string
 }
 
 interface CoinDetail extends Coin {
 	description: { en: string }
 	market_data: MarketData
-}
-
-interface CoinImage {
-	small: string
-	large: string
 }
 
 interface MarketData {
